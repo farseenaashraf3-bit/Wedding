@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Engagement Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #630d16;
+            --gold: #d4af37;
+            --ivory: #fffdf5;
+            --dark-gold: #aa8a2e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* --- Background Animation --- */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- Envelope Container --- */
+        .wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            perspective: 1000px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--maroon);
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            transition: transform 0.5s;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 0; height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--gold);
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 3;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .tap-instruction {
+            position: absolute;
+            bottom: -50px;
+            width: 100%;
+            text-align: center;
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        /* --- Invitation Card --- */
+        .card {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 300px;
+            height: 180px;
+            background: var(--ivory);
+            z-index: 2;
+            transition: all 0.8s ease-in-out;
+            padding: 20px;
+            border: 2px solid var(--gold);
+            overflow: hidden;
+            transform: translateY(0);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrapper.active .card {
+            height: 520px;
+            transform: translateY(-280px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* --- Card Content & Unfolding Effect --- */
+        .card-inner {
+            opacity: 0;
+            transition: opacity 1s ease 0.8s;
+            text-align: center;
+            width: 100%;
+        }
+
+        .wrapper.active .card-inner { opacity: 1; }
+
+        .mandala {
+            width: 80px;
+            height: 80px;
+            background: url('https://www.transparenttextures.com/patterns/mandala.png'), var(--gold);
+            -webkit-mask-image: radial-gradient(circle, black 50%, transparent 100%);
+            margin-bottom: 15px;
+        }
+
+        h2 { font-family: 'Cinzel', serif; color: var(--maroon); font-size: 1.2rem; }
+        h1 { font-family: 'Great Vibes', cursive; color: var(--dark-gold); font-size: 2.4rem; margin: 10px 0; }
+        p { color: #444; font-size: 0.8rem; line-height: 1.6; }
+        
+        .divider {
+            height: 1px;
+            width: 60%;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 15px auto;
+        }
+
+        .date-box {
+            border: 1px solid var(--gold);
+            padding: 10px;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .btn-maps {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: var(--maroon);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            font-family: 'Cinzel', serif;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .btn-maps:hover { background: var(--gold); color: var(--maroon); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Responsive scaling for small phones */
+        @media (max-height: 600px) {
+            .wrapper.active .card { height: 480px; transform: translateY(-240px); }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="wrapper" id="invitationWrapper">
+        <div class="envelope" id="envelope">
+            <div class="card" id="mainCard">
+                <div class="card-inner">
+                    <p>Bismillahir Rahmanir Rahim</p>
+                    <div class="divider"></div>
+                    <p style="letter-spacing: 2px;">TOGETHER WITH THEIR FAMILIES</p>
+                    
+                    <h2>ASHRAF M M & VAHEEDA ASHRAF</h2>
+                    <p>Request the honor of your presence at the Engagement of their son</p>
+                    
+                    <h1>Farhan Ashraf</h1>
+                    <p>with</p>
+                    <h1>Aleesha Jabbar</h1>
+                    
+                    <p>Daughter of Mr. & Mrs. Jabbar</p>
+
+                    <div class="date-box">
+                        <p style="font-weight: bold; color: var(--maroon);">SUNDAY</p>
+                        <h2 style="margin: 5px 0;">JULY 5, 2026</h2>
+                    </div>
+
+                    <br>
+                    <a href="https://maps.google.com" target="_blank" class="btn-maps">TAP FOR LOCATION</a>
+                </div>
+            </div>
+        </div>
+        <div class="tap-instruction" id="tapText">TAP TO OPEN</div>
+    </div>
+
+    <!-- Background Music (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const wrapper = document.getElementById('invitationWrapper');
+        const envelope = document.getElementById('envelope');
+        const tapText = document.getElementById('tapText');
+        const music = document.getElementById('bgMusic');
+
+        wrapper.addEventListener('click', () => {
+            envelope.classList.add('open');
+            wrapper.classList.add('active');
+            tapText.style.display = 'none';
+            
+            // Start music (Browsers require user interaction)
+            music.play().catch(e => console.log("Music play blocked until user interacts specifically with audio settings"));
+            
+            // Trigger sparkle effect
+            createSparkles();
+        });
+
+        function createSparkles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'absolute';
+                sparkle.style.width = '4px';
+                sparkle.style.height = '4px';
+                sparkle.style.backgroundColor = '#d4af37';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.opacity = Math.random();
+                sparkle.style.animation = `fadeSparkle ${Math.random() * 3 + 2}s infinite`;
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Simple CSS animation for sparkles added via JS
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeSparkle {
+                0%, 100% { opacity: 0; transform: translateY(0); }
+                50% { opacity: 1; transform: translateY(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
